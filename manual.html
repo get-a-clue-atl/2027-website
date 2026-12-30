@@ -1,0 +1,13 @@
+---
+layout: page
+title: The GAC Manual
+---
+{%- assign pdf = site.static_files | where: "path", site.manual_pdf | first -%}
+{% if site.phase == "before" %}
+<p>The GAC Manual covers what your team needs on game day. It will be available when the hunt begins, on this page.</p>
+{% elsif pdf %}
+<p class="manual-get"><a class="btn btn-big btn-yellow" href="{{ pdf.path }}" download>DOWNLOAD THE MANUAL (PDF)</a></p>
+<p>Save a copy to each phone in the car in case you lose signal.</p>
+{% else %}
+<p>The Manual is arriving any minute. Refresh this page soon.</p>
+{% endif %}

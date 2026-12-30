@@ -1,0 +1,10 @@
+# The homepage wheel before the hunt: one show per door, in wheel order.
+# Art: drop assets/art/<slug>.<image extension> in and it replaces the emoji (see docs/ART.md).
+- {show: Arthur,            label: Register,    url: /register/,     slug: arthur,            emoji: "📚"}
+- {show: Mister Rogers,     label: FAQ,         url: /faq/,          slug: mister-rogers,     emoji: "👟"}
+- {show: Reading Rainbow,   label: History,     url: /history/,      slug: reading-rainbow,   emoji: "🌈"}
+- {show: ZOOM,              label: Contact,     url: /contact/,      slug: zoom,              emoji: "✉️"}
+- {show: Cyberchase,        label: Countdown,   url: /countdown/,    slug: cyberchase,        emoji: "💻"}
+- {show: Curious George,    label: GAC Parents, url: /faq/#parents,  slug: curious-george,    emoji: "🐵"}
+- {show: Between the Lions, label: Manual,      url: /manual/,       slug: between-the-lions, emoji: "🦁"}
+- {show: Clifford,          label: Contact,     url: /contact/,      slug: clifford,          emoji: "🐕"}

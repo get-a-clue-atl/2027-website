@@ -1,0 +1,4 @@
+# Everything that changes with `phase` in _config.yml. Read as site.data.phases[site.phase].
+before: {primary_label: REGISTER, primary_url: /register/, primary_blurb: "Get your library card!", countdown_url: /countdown/, countdown_text: ""}
+game:   {primary_label: MANUAL,   primary_url: /manual/,   primary_blurb: "Download it now!",       countdown_url: /manual/,    countdown_text: "TODAY!"}
+after:  {primary_label: CLUES,    primary_url: /clues/,    primary_blurb: "Every clue from 2027",   countdown_url: /clues/,     countdown_text: "SEE THE CLUES"}

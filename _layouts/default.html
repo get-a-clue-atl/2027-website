@@ -1,0 +1,32 @@
+{%- unless site.data.phases[site.phase] -%}
+{%- comment -%}
+  A phase typo stops the build, so GitHub Pages keeps the last good site up and its
+  failure email names this (deliberately missing) include as the error.
+{%- endcomment -%}
+{%- include ERROR-phase-in-_config.yml-must-be-before-game-or-after.html -%}
+{%- endunless -%}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ page.title | default: site.title }}{% unless page.url == "/" %} · {{ site.title }}{% endunless %}</title>
+<meta name="description" content="{{ site.description }}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&display=swap">
+<link rel="stylesheet" href="/assets/css/site.css">
+{% if page.css %}<link rel="stylesheet" href="{{ page.css }}">
+{% endif %}</head>
+<body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
+<header class="top">
+<a class="logo" href="/" aria-label="Get A Clue home">{% include art.html slug="logo" emoji="" alt="" %}</a>
+{%- capture hunt_date -%}{% include hunt-date.html %}{%- endcapture -%}
+<nav class="toplinks" aria-label="Quick links"><a href="/countdown/">{% if hunt_date contains "coming soon" %}COUNTDOWN{% else %}Get A Clue is {{ site.hunt.date | date_to_long_string: "ordinal", "US" | split: "," | first }}{% endif %}</a><span aria-hidden="true"> · </span><a href="/contact/">CONTACT</a><span aria-hidden="true"> · </span><a href="/faq/">HELP</a></nav>
+</header>
+{{ content }}
+<footer>
+<p class="sponsor">Get A Clue is made possible by Viewers Like You. Thank You!</p>
+</footer>
+</body>
+</html>

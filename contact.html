@@ -1,0 +1,13 @@
+---
+layout: page
+title: Send It to Game Control
+---
+<ul class="channels">
+{% if site.phase == "game" -%}
+<li><a class="btn btn-big" href="tel:{{ site.hunt.hotline }}"><span><span aria-hidden="true">📞</span> CALL</span><small>{{ site.hunt.hotline }}</small></a></li>
+<li><a class="btn btn-big" href="sms:{{ site.hunt.hotline }}"><span><span aria-hidden="true">💬</span> TEXT</span><small>{{ site.hunt.hotline }}</small></a></li>
+{% endif -%}
+<li><a class="btn btn-big" href="mailto:{{ site.contact.email }}">EMAIL<small>{{ site.contact.email }}</small></a></li>
+<li><a class="btn btn-big" href="https://instagram.com/{{ site.contact.instagram }}">INSTAGRAM<small>@{{ site.contact.instagram }}</small></a></li>
+<li><a class="btn btn-big" href="https://x.com/{{ site.contact.x }}">X<small>@{{ site.contact.x }}</small></a></li>
+<li><a class="btn btn-big" href="https://bsky.app/profile/{{ site.contact.bluesky }}">BLUESKY<small>@{{ site.contact.bluesky }}</small></a></li></ul>

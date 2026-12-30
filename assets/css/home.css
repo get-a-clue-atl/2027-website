@@ -1,0 +1,285 @@
+/* Homepage: card A of docs/mockups/homepage-wheel.html, scaled as one picture.
+   Sizes are cqw of the 1010px-wide mockup (1cqw = 10.1px at full size). The mockup's
+   top strip (52.5px) is the layout header; the stage runs from there to the bottom of
+   the yellow bar, so mockup y positions become (y - 52.5px) / 10.1 cqw. */
+
+/* The whole page is the mockup's 1010×700 picture: top strip 52.5, stage 359.1, lower
+   patchwork with the promos 218.4, footer 70. It scales to the largest size that fits the
+   window, so a big screen gets a big page instead of a 1010px strip over empty patchwork. */
+body.home { --page-w: min(100%, 100svh * 1010 / 700); }
+body.home header.top, .stage, .below, body.home footer {
+  container-type: inline-size;
+  align-self: center;
+  width: var(--page-w);
+}
+
+/* The header strip scales with the picture on this page */
+body.home header.top { height: auto; aspect-ratio: 1010 / 52.5; }
+body.home .logo { left: 13%; top: 6.58cqw; }
+body.home .logo .art, body.home .logo .art-emoji { width: 10cqw; height: 12.7cqw; font-size: 2cqw; border-width: .3cqw; }
+body.home nav.toplinks { right: 12%; top: 1.25cqw; font-size: 1.8cqw; }
+
+.stage {
+  position: relative;
+  aspect-ratio: 1010 / 359.1;
+  overflow: clip; /* not hidden: focus would scroll a hidden-overflow box to reveal slots under the bar */
+}
+.stage > * { position: absolute; }
+
+.sky { inset: 0; background: repeating-conic-gradient(var(--sky-a) 0 25%, var(--sky-b) 0 50%) 0 0 / 9cqw 9cqw; }
+.balloon { left: 7.5%; top: .69cqw; z-index: 1; font-size: 3.4cqw; }
+.cloud {
+  z-index: 1;
+  width: 7cqw;
+  height: 3.4cqw;
+  background: radial-gradient(circle at 25% 65%, #fff 0 30%, transparent 31%),
+    radial-gradient(circle at 52% 42%, #fff 0 38%, transparent 39%),
+    radial-gradient(circle at 78% 64%, #fff 0 30%, transparent 31%);
+}
+.cloud-1 { left: 56%; top: 1.73cqw; }
+.cloud-2 { left: 76%; top: 7.97cqw; }
+.cloud-3 { left: 20%; top: 10.74cqw; }
+.hill { border-radius: 50%; background: linear-gradient(var(--hill-top), var(--hill-bottom) 45%); }
+.hill-1 { left: -12%; width: 72%; top: 16.98cqw; height: 22.18cqw; }
+.hill-2 { left: 42%; width: 80%; top: 18.37cqw; height: 19.41cqw; }
+
+/* Medallions hanging on strings from the top strip */
+.medallion {
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: .5cqw solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 .3cqw .6cqw rgba(0, 0, 0, .2);
+  font-family: var(--display);
+  line-height: 1.05;
+  text-align: center;
+  text-decoration: none;
+  color: #fff;
+  text-shadow: var(--outline);
+  transform-origin: 50% -30cqw;
+  transition: transform .3s;
+}
+.medallion::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  width: .18cqw;
+  height: 40cqw;
+  background: #333;
+  pointer-events: none;
+}
+.medallion small { font: 1.1cqw var(--body); text-shadow: var(--outline); }
+.medallion:hover, .medallion:focus-visible { transform: rotate(-2deg); }
+.med-primary { left: 26%; top: 3.12cqw; width: 15.5cqw; height: 12.5cqw; background: var(--blue); font-size: 2.4cqw; }
+.med-count { left: 45%; top: 1.39cqw; width: 11.5cqw; height: 9.5cqw; background: var(--orange); font-size: 2.6cqw; }
+.med-history { left: 60%; top: 3.12cqw; width: 15.5cqw; height: 12.5cqw; background: var(--purple); font-size: 2.2cqw; }
+
+/* The wheel's center: top edge of the yellow bar. The bar sits above the hub,
+   so the wheel's bottom half rolls under it. */
+.hub { left: 50.5%; top: 29.18cqw; z-index: 2; width: 0; height: 0; }
+.hub .arrow {
+  position: absolute;
+  top: -9.8cqw;
+  z-index: 3; /* in front of the rim, as on the 2006 page (the mockup tucked them behind) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 8.5cqw;
+  height: 8.5cqw;
+  padding: 0;
+  border: 1cqw solid var(--rim);
+  border-radius: 50%;
+  background: #ffe600;
+  color: var(--orange);
+  font: 900 4.6cqw/1 var(--body);
+  cursor: pointer;
+}
+.hub .arrow:hover, .hub .arrow:focus-visible { background: #fff47a; }
+.arrow-left { left: -27.6cqw; }
+.arrow-right { left: 19.1cqw; }
+.wheel {
+  --ico: min(5.4cqw, 86.4cqw / var(--total));
+  position: absolute;
+  left: -23cqw;
+  top: -23cqw;
+  z-index: 2;
+  width: 46cqw;
+  height: 46cqw;
+  border: 1.3cqw solid var(--rim);
+  border-radius: 50%;
+  background: repeating-conic-gradient(var(--wedge-a) 0 calc(180deg / var(--total)), var(--wedge-b) 0 calc(360deg / var(--total)));
+  transition: transform .6s cubic-bezier(.3, 1.4, .5, 1);
+}
+.slot { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+.ico {
+  position: absolute;
+  left: calc(var(--ico) / -2);
+  top: calc(var(--ico) / -2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ico);
+  height: var(--ico);
+  overflow: hidden;
+  border: .35cqw solid #c9ef6a;
+  border-radius: 50%;
+  background: #7cc21b;
+  font-size: calc(var(--ico) * .52);
+  text-decoration: none;
+}
+.ico:hover, .ico:focus-visible { background: var(--orange); }
+.ico img.art { width: 100%; height: 100%; object-fit: cover; }
+.sun {
+  position: absolute;
+  left: -10cqw;
+  top: -10cqw;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 20cqw;
+  height: 20cqw;
+  padding: 3cqw 2cqw 0;
+  border: .6cqw solid #fff;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 30%, #fffb8a, var(--yellow) 60%);
+  font: 1.9cqw/1.1 var(--display);
+  color: #e86a00;
+  text-align: center;
+  cursor: pointer;
+}
+.sun:hover, .sun:focus-visible { background: radial-gradient(circle at 50% 30%, #fffdb8, #fff64d 60%); }
+
+/* Corner circles overlapping the bar */
+.gc-circle, .go-circle {
+  z-index: 4;
+  top: 23.77cqw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 11cqw;
+  height: 11cqw;
+  border: .5cqw solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 .3cqw .6cqw rgba(0, 0, 0, .2);
+  font-family: var(--display);
+  line-height: 1.05;
+  text-align: center;
+  text-decoration: none;
+}
+.gc-circle { left: 17.2%; background: linear-gradient(#f7b733, #e8862a); color: #fff; font-size: 1.7cqw; }
+.gc-circle .art-emoji { font-size: 3.2cqw; }
+.gc-circle img.art { width: 5cqw; height: 5cqw; border-radius: 50%; object-fit: cover; }
+.go-circle { left: 73.4%; background: #ffcc00; }
+.go-circle span {
+  padding: .9cqw 1.2cqw;
+  border: .3cqw solid #000;
+  border-radius: 45%;
+  background: #6dbb12;
+  color: #000;
+  font-size: 2.6cqw;
+}
+
+/* The yellow bar and its three buttons */
+.bar { left: 0; right: 0; top: 29.18cqw; bottom: 0; z-index: 3; background: var(--yellow); }
+.bar a {
+  position: absolute;
+  top: 18%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6cqw;
+  width: 12.5%;
+  height: 64%;
+  border: .35cqw solid rgba(0, 0, 0, .18);
+  border-radius: 1.2cqw;
+  font: 2.1cqw var(--display);
+  letter-spacing: .03em;
+  color: #fff;
+  text-decoration: none;
+  text-shadow: var(--outline);
+}
+.bar .hl-1 { left: 30.7%; background: var(--blue); }
+.bar .hl-2 { left: 44.5%; background: var(--red); }
+.bar .hl-3 { left: 58.2%; background: var(--gold); }
+.bar a:hover, .bar a:focus-visible { filter: brightness(1.1); }
+.hl-1::before { content: "📝" / ""; }
+.hl-2::before { content: "❓" / ""; }
+.hl-3::before { content: "📖" / ""; }
+
+/* The lower patchwork and its three promo panels, placed as in the mockup. It soaks up any
+   height left over (a window taller than the picture) so the footer stays at the bottom. */
+.below { position: relative; flex: 1 0 auto; aspect-ratio: 1010 / 218.4; }
+.promos { position: absolute; left: 12.5%; right: 12.5%; top: 9.15cqw; height: 10.4cqw; display: flex; }
+.promo {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .4cqw;
+  padding: 0 1cqw;
+  background: #a6dd3c;
+  color: var(--ink);
+  font-size: max(11px, 1.15cqw);
+  text-align: center;
+  text-decoration: none;
+}
+.promo:nth-child(2) { background: #b8ea4c; transform: skewY(-1.5deg); }
+.promo b { font: max(15px, 1.9cqw) var(--display); color: #1d3d00; }
+.promo:hover, .promo:focus-visible { filter: brightness(1.06); }
+
+body.home footer { display: flex; flex-direction: column; justify-content: center; padding: 0; aspect-ratio: 1010 / 70; }
+body.home footer p { font-size: max(11px, 1.2cqw); }
+
+/* Phones: the strip holds the logo and top links as on inside pages, and the picture
+   re-composes taller so the wheel stays the main event. Positions are cqw of the phone's
+   width; the wheel, medallions, corner circles, and bar buttons scale up from their desktop
+   sizes, the circles and buttons by the same 1.6 so they stay in proportion. */
+@media (max-width: 639px) {
+  .balloon, .cloud-3, .bar .hl-3 { display: none; }
+  body.home header.top { aspect-ratio: auto; height: 64px; }
+  body.home .logo { left: 16px; top: 7px; }
+  body.home nav.toplinks { right: 16px; top: 23px; font-size: clamp(11px, 3.4vw, 16px); }
+  body.home .logo .art, body.home .logo .art-emoji { width: 40px; height: 50px; font-size: 11px; border-width: 2px; }
+
+  .stage { aspect-ratio: 100 / 75.4; }
+  .medallion { transform-origin: 0 0; scale: 1.6; }
+  .medallion small { font-size: 1.8cqw; }
+  .med-primary { left: 3%; top: 3cqw; }
+  .med-count { left: 40.8%; top: 2cqw; }
+  .med-history { left: 72.2%; top: 3cqw; }
+  .cloud { scale: 1.6; }
+  .cloud-1 { left: 3%; top: 30cqw; }
+  .cloud-2 { left: 85%; top: 33cqw; }
+  .hill-1 { left: -20%; width: 90%; top: 38cqw; height: 34cqw; }
+  .hill-2 { left: 35%; width: 95%; top: 41cqw; height: 30cqw; }
+  .hub { left: 50%; top: 53.4cqw; scale: 1.8; }
+  .bar { top: 53.4cqw; }
+  .gc-circle, .go-circle { top: 55.6cqw; transform-origin: 0 0; scale: 1.6; }
+  .gc-circle { left: 3%; }
+  .go-circle { left: 79.4%; }
+  /* between the circles, centered on them; desktop button × 1.6 (circles are 11cqw × 1.6) */
+  .bar a { top: 7.5cqw; width: 22cqw; height: 7cqw; gap: 1cqw; border-width: .56cqw; border-radius: 1.9cqw; font-size: 3.4cqw; }
+  .bar .hl-1 { left: 26.5%; }
+  .bar .hl-2 { left: 51.5%; }
+
+  .below { aspect-ratio: auto; padding: 16px; }
+  .promos { position: static; display: grid; gap: 8px; height: auto; }
+  .promo { min-height: 90px; padding: 12px 16px; font-size: 13px; }
+  .promo b { font-size: 19px; }
+  .promo:nth-child(2) { transform: none; }
+  body.home footer { aspect-ratio: auto; padding: 24px 16px 32px; }
+  body.home footer p { font-size: 13px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .medallion { transition: none; }
+  /* near-instant rather than none, so transitionend still fires and the sun names where a spin landed */
+  .wheel { transition-duration: 1ms !important; }
+}

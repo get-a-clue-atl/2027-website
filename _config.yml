@@ -1,0 +1,46 @@
+title: Get A Clue
+description: An all-day puzzle hunt across Atlanta, every spring since 1989.
+url: https://getaclueatl.com
+permalink: pretty
+
+# The one switch: before | game | after
+phase: before
+
+hunt:
+  year: 2027
+  date: "2027-04-03" # write as "YYYY-MM-DD"
+  start_time: "8am"
+  location_name: "the Couch Building on Georgia Tech Campus"
+  location_map_url: ""
+  hotline: "555-555-5555" # PLACEHOLDER: real number goes in on game day; shows only in phase: game
+
+registration:
+  open: true # set to false on the closing date to take the form down
+  opens: "January 1, 2027"
+  closes: "March 20, 2027" # two weeks before the hunt
+  fee: "$50 per team"
+  discount: "Teams with an active Georgia Tech Marching Band member get 20% off."
+  form_endpoint: "https://formspree.io/f/xdkaaooo" # same form as 2025; see README, Registration Form
+
+manual_pdf: /assets/manual.pdf
+
+contact:
+  email: getaclueatl@gmail.com
+  instagram: getaclueatl
+  x: getaclueatl
+  bluesky: getaclue.bsky.social
+
+# One markdown file per clue in _clues/, kept off main until after the hunt.
+# Front matter: title, order (1, 2, …), show, slug (art slug), emoji.
+collections:
+  clues:
+    output: true
+    permalink: /clues/:name/
+defaults:
+  - scope: {path: "", type: clues}
+    values: {layout: clue}
+
+kramdown:
+  toc_levels: "3"
+
+exclude: [docs, test, Gemfile, Gemfile.lock, Rakefile, README.md, .tool-versions, vendor]

@@ -1,0 +1,32 @@
+---
+layout: page
+title: Register
+---
+{%- assign p = site.data.phases[site.phase] -%}
+{%- assign opens = site.registration.opens | strip -%}
+{%- assign closes = site.registration.closes | strip -%}
+{% if site.phase == "before" and site.registration.open == true %}
+{%- capture dates -%}
+{%- unless opens == "TBD" or opens == "" %}Registration opens {{ opens }}. {% endunless -%}
+{%- unless closes == "TBD" or closes == "" %}It closes {{ closes }}. {% endunless -%}
+{%- endcapture %}
+<p>{% if dates == "" %}Registration dates are coming soon. {% else %}{{ dates }}{% endif %}The fee is {{ site.registration.fee }}. {{ site.registration.discount }}</p>
+
+<form class="register" action="{{ site.registration.form_endpoint }}" method="post">
+<label for="team-name">Team name</label>
+<input id="team-name" name="team-name" type="text" required>
+<label for="captain-name">Your name</label>
+<input id="captain-name" name="captain-name" type="text" autocomplete="name" required>
+<label for="email">Your email</label>
+<input id="email" name="email" type="email" autocomplete="email" required>
+<label class="check" for="band-member"><input id="band-member" name="band-member" type="checkbox" value="yes"> My team has an active GT Band member</label>
+<label class="check" for="captain-payment"><input id="captain-payment" name="captain-payment" type="checkbox" value="yes"> I’m the team captain, contact me for payment</label>
+<label class="check" for="agree-to-pay"><input id="agree-to-pay" name="agree-to-pay" type="checkbox" value="yes" required> I agree to pay by the deadline</label>
+<button class="btn btn-big" type="submit">SUBMIT REGISTRATION</button>
+</form>
+
+<p class="note">We’ll email you to confirm your registration, collect payment, and manage waivers. Every player must sign a waiver before playing.</p>
+{% else %}
+<p>Registration is closed for Get A Clue {{ site.hunt.year }}.</p>
+{% unless site.phase == "before" %}<p><a class="btn btn-big" href="{{ p.primary_url }}">GO TO THE {{ p.primary_label }}</a></p>{% endunless %}
+{% endif %}

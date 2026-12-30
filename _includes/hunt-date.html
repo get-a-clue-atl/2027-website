@@ -1,0 +1,13 @@
+{%- comment -%}
+  A real YYYY-MM-DD date prints as "April 3, 2027". Anything else ("TBD", "2027-02-30",
+  "April 3") prints the coming-soon line. Formatting back to ISO and comparing is the
+  round-trip check; append: "" turns an unquoted YAML date into its string form.
+{%- endcomment -%}
+{%- assign raw = site.hunt.date | append: "" -%}
+{%- assign iso = raw | date: "%Y-%m-%d" -%}
+{%- assign shown = raw | date: "%B %-d, %Y" -%}
+{%- if iso == raw and shown != raw -%}
+{{ shown }}
+{%- else -%}
+Spring {{ site.hunt.year }}, exact date coming soon
+{%- endif -%}

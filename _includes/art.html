@@ -1,0 +1,15 @@
+{%- comment -%}
+  Real art if assets/art/<slug>.<web image extension> exists, else the emoji stand-in.
+  Formats browsers can't show (.heic, .psd, …) fall back too, instead of a broken image.
+  alt="" marks it decorative (e.g. inside a link that already has a label).
+{%- endcomment -%}
+{%- assign web = ".png .jpg .jpeg .gif .webp .svg .avif .PNG .JPG .JPEG .GIF .WEBP .SVG .AVIF" | split: " " -%}
+{%- assign art = site.static_files | where_exp: "f", "f.basename == include.slug" | where_exp: "f", "f.path contains '/assets/art/'" | where_exp: "f", "web contains f.extname" | first -%}
+{%- assign alt = include.alt | strip -%}
+{%- if art -%}
+<img class="art" src="{{ art.path }}" alt="{{ alt }}">
+{%- elsif alt == "" -%}
+<span class="art-emoji" aria-hidden="true">{{ include.emoji }}</span>
+{%- else -%}
+<span class="art-emoji" role="img" aria-label="{{ alt }}">{{ include.emoji }}</span>
+{%- endif -%}

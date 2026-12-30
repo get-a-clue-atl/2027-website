@@ -1,0 +1,46 @@
+---
+layout: default
+title: Get A Clue 2027
+css: /assets/css/home.css
+body_class: home
+---
+{%- assign p = site.data.phases[site.phase] -%}
+<div class="stage">
+<div class="sky"></div>
+<span class="balloon" aria-hidden="true">🎈</span>
+<span class="cloud cloud-1"></span>
+<span class="cloud cloud-2"></span>
+<span class="cloud cloud-3"></span>
+<span class="hill hill-1"></span>
+<span class="hill hill-2"></span>
+
+<a class="medallion med-primary" href="{{ p.primary_url }}"><span>{{ p.primary_label }}!</span><small>{{ p.primary_blurb }}</small></a>
+<a class="medallion med-count" href="{{ p.countdown_url }}">
+{%- if p.countdown_text == "" -%}
+<span data-countdown="{{ site.hunt.date | escape }}">SOON!</span><small>until clue #1</small>
+{%- else -%}
+<span>{{ p.countdown_text }}</span>
+{%- endif -%}
+</a>
+<a class="medallion med-history" href="/history/"><span>SINCE 1989</span></a>
+
+<div class="hub">{% include wheel.html %}</div>
+
+<a class="gc-circle" href="/faq/#game-control">{% include art.html slug="game-control" emoji="🎙️" alt="" %}<span>MEET GAME<br>CONTROL</span></a>
+<a class="go-circle" href="{{ p.primary_url }}"><span>GAC<br>GO!</span></a>
+
+<nav class="bar" aria-label="Main">
+{% include home-links.html %}
+</nav>
+</div>
+
+<div class="below">
+<div class="promos">
+<a class="promo" href="/manual/"><b>The GAC Manual</b>Everything you need to know on game day.</a>
+<a class="promo" href="/faq/#parents"><b>GAC Parents</b>Registration and rules.</a>
+<a class="promo" href="/contact/"><b>Contact</b>Email or message Game Control.</a>
+</div>
+</div>
+
+<script type="module" src="/assets/js/countdown.mjs"></script>
+<script type="module" src="/assets/js/wheel.mjs"></script>

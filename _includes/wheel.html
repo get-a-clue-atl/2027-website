@@ -1,0 +1,29 @@
+{%- comment -%}
+  Slot rule: items are the clues once the phase is "after" and at least one clue exists,
+  otherwise _data/wheel.yml. n items repeat ceil(12 / n) times so the rim is never sparse;
+  slot i sits at (i + 0.5) × 360 / total degrees clockwise from straight up, holding item
+  i mod n. Repeats are hidden from screen readers and the tab order.
+{%- endcomment -%}
+{%- assign clues = site.clues | sort: "order", "last" -%}
+{%- if site.phase == "after" and clues.size > 0 -%}
+  {%- assign items = clues -%}
+{%- else -%}
+  {%- assign items = site.data.wheel -%}
+{%- endif -%}
+{%- assign n = items.size -%}
+{%- assign repeat = 12.0 | divided_by: n | ceil -%}
+{%- assign total = n | times: repeat -%}
+{%- assign step = 360.0 | divided_by: total -%}
+<button class="arrow arrow-left" type="button" aria-label="Turn the wheel left">↶</button>
+<button class="arrow arrow-right" type="button" aria-label="Turn the wheel right">↷</button>
+<div class="wheel" data-step="{{ step | round: 4 }}" style="--total: {{ total }}">
+{%- for k in (1..total) -%}
+{%- assign i = forloop.index0 -%}
+{%- assign j = i | modulo: n -%}
+{%- assign item = items[j] -%}
+{%- assign angle = i | plus: 0.5 | times: step | round: 4 -%}
+{%- capture name %}{% if item.label %}{{ item.label }}{% else %}{{ item.title }}{% endif %}{% endcapture %}
+<div class="slot" data-angle="{{ angle }}" style="transform: rotate({{ angle }}deg) translateY(-16cqw)"{% if i >= n %} aria-hidden="true"{% endif %}><a class="ico" href="{{ item.url }}" aria-label="{{ name | escape }}"{% if i >= n %} tabindex="-1"{% endif %}>{% include art.html slug=item.slug emoji=item.emoji alt="" %}</a></div>
+{%- endfor %}
+</div>
+<button class="sun" type="button"><span class="sun-label">SPIN THE WHEEL!</span></button>

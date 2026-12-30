@@ -1,0 +1,31 @@
+---
+layout: page
+title: Countdown
+---
+{%- assign p = site.data.phases[site.phase] -%}
+{% if site.phase == "before" %}
+<div class="countdown">
+<div class="countdown-sun">
+<span class="countdown-number" data-countdown="{{ site.hunt.date | escape }}">SOON!</span>
+<span class="countdown-label">until clue #1</span>
+</div>
+<p class="countdown-date">{% include hunt-date.html %}</p>
+</div>
+<script type="module" src="/assets/js/countdown.mjs"></script>
+{% elsif site.phase == "game" %}
+<div class="countdown">
+<div class="countdown-sun">
+<span class="countdown-number">{{ p.countdown_text }}</span>
+<span class="countdown-label">hunt day</span>
+</div>
+<p><a class="btn btn-big" href="{{ p.countdown_url }}">GET THE GAC MANUAL</a></p>
+</div>
+{% else %}
+<div class="countdown">
+<div class="countdown-sun">
+<span class="countdown-number">DONE!</span>
+<span class="countdown-label">the hunt is over</span>
+</div>
+<p><a class="btn btn-big" href="{{ p.countdown_url }}">{{ p.countdown_text }}</a></p>
+</div>
+{% endif %}

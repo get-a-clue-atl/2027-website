@@ -1,0 +1,12 @@
+---
+layout: page
+title: The Clues
+---
+{%- assign clues = site.clues | sort: "order", "last" -%}
+{% if clues.size > 0 %}
+<ol class="clue-list">
+{% for c in clues %}<li>{% include art.html slug=c.slug emoji=c.emoji alt="" %}<a href="{{ c.url }}">{{ c.title }}</a><small>{{ c.show }}</small></li>
+{% endfor %}</ol>
+{% else %}
+<p>Clues appear here after the hunt.</p>
+{% endif %}

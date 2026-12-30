@@ -1,0 +1,306 @@
+/* Get A Clue 2027: pbskids.org, 2006. Tokens from the design spec, defined once. */
+:root {
+  --patch-a: #8fd21f;
+  --patch-b: #7dbd18;
+  --sky-a: #d4f8fc;
+  --sky-b: #c3eef5;
+  --hill-top: #2f8f1f;
+  --hill-bottom: #1b6611;
+  --yellow: #fff200;
+  --wedge-a: #b5e43c;
+  --wedge-b: #a1d22a;
+  --rim: #86b814;
+  --orange: #f39200;
+  --blue: #3aa6ef;
+  --red: #f04a1d;
+  --gold: #f7d331;
+  --purple: #8a4fd8;
+  --display: "Lilita One", "Arial Rounded MT Bold", sans-serif;
+  --body: Verdana, Tahoma, sans-serif;
+  --ink: #2d5a00;
+  /* dark outline that keeps white text readable on every bright button, gold included */
+  --outline: 0 2px 0 rgba(0, 0, 0, .45), 1px 0 0 rgba(0, 0, 0, .35), -1px 0 0 rgba(0, 0, 0, .35), 0 -1px 0 rgba(0, 0, 0, .35);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+/* At least one screen tall, footer at the bottom: no bare patchwork under short pages */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  margin: 0;
+  font-family: var(--body);
+  color: #222;
+  background: repeating-conic-gradient(var(--patch-a) 0 25%, var(--patch-b) 0 50%) 0 0 / 80px 80px;
+}
+
+/* Top strip: patchwork, logo at left, chunky white links at right */
+header.top {
+  position: relative;
+  z-index: 6;
+  height: 52px;
+  background: repeating-conic-gradient(var(--patch-a) 0 25%, var(--patch-b) 0 50%) 0 0 / 70px 70px;
+}
+
+.logo {
+  position: absolute;
+  left: max(16px, 3%);
+  top: 6px;
+  z-index: 7;
+  text-decoration: none;
+}
+/* The PBS KIDS logo's spot. A dashed placeholder until assets/art/logo.* exists. */
+.logo .art, .logo .art-emoji { width: 76px; height: 96px; }
+.logo .art-emoji {
+  border: 3px dashed rgba(0, 0, 0, .4);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, .6);
+  font: 16px var(--display);
+  color: rgba(0, 0, 0, .55);
+}
+.logo .art-emoji::after { content: "LOGO"; }
+
+nav.toplinks {
+  position: absolute;
+  right: max(16px, 4%);
+  top: 13px;
+  font: 20px/1 var(--display);
+  letter-spacing: .04em;
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, .25);
+}
+nav.toplinks a { color: #fff; text-decoration: none; padding: 4px 0; }
+nav.toplinks a:hover, nav.toplinks a:focus-visible { color: var(--yellow); }
+
+footer {
+  margin-top: auto; /* stays at the bottom of the window on short pages */
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink);
+  padding: 24px 16px 32px;
+}
+footer p { margin: 0; }
+footer .sponsor { font-weight: bold; }
+footer a { color: inherit; }
+
+:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+
+@media (max-width: 639px) {
+  header.top { height: 44px; }
+  .logo .art, .logo .art-emoji { width: 56px; height: 70px; font-size: 13px; }
+  nav.toplinks { top: 14px; font-size: clamp(11px, 3.4vw, 16px); white-space: nowrap; }
+}
+
+/* ---------- Inside pages: sky header, yellow nav, white panel ---------- */
+.sky-header {
+  position: relative;
+  overflow: hidden;
+  height: 150px;
+  padding: 34px 16px 0;
+  text-align: center;
+  background: repeating-conic-gradient(var(--sky-a) 0 25%, var(--sky-b) 0 50%) 0 0 / 90px 90px;
+}
+.sky-header::before, .sky-header::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  background: linear-gradient(var(--hill-top), var(--hill-bottom) 45%);
+}
+.sky-header::before { left: -10%; width: 70%; height: 90%; top: 62%; }
+.sky-header::after { left: 45%; width: 75%; height: 80%; top: 68%; }
+.sky-title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font: 46px/1 var(--display);
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 3px 3px 0 var(--hill-bottom), -3px 3px 0 var(--hill-bottom), 3px -3px 0 var(--hill-bottom),
+    -3px -3px 0 var(--hill-bottom), 0 7px 0 var(--hill-bottom);
+}
+
+nav.yellow-nav {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--yellow);
+}
+nav.yellow-nav a, .btn {
+  display: inline-block;
+  padding: 10px 18px;
+  border: 3px solid rgba(0, 0, 0, .18);
+  border-radius: 10px;
+  font: 17px/1 var(--display);
+  letter-spacing: .03em;
+  color: #fff;
+  text-decoration: none;
+  text-shadow: var(--outline);
+  background: var(--blue);
+}
+nav.yellow-nav a:nth-child(5n+1) { background: #6dbb12; }
+nav.yellow-nav a:nth-child(5n+2) { background: var(--blue); }
+nav.yellow-nav a:nth-child(5n+3) { background: var(--red); }
+nav.yellow-nav a:nth-child(5n+4) { background: var(--gold); }
+nav.yellow-nav a:nth-child(5n+5) { background: var(--purple); }
+nav.yellow-nav a[aria-current="page"] { outline: 4px solid #fff; box-shadow: 0 0 0 8px var(--orange); }
+nav.yellow-nav a:hover, .btn:hover { filter: brightness(1.08); }
+
+main.panel {
+  flex: none; /* the white panel is only as tall as its content */
+  align-self: center;
+  width: min(860px, 100% - 32px);
+  margin: 28px 0 8px;
+  padding: 24px 30px;
+  background: #fff;
+  border: 8px solid #6dbb12;
+  border-radius: 22px;
+  box-shadow: 0 8px 0 #4f8a08;
+  font-size: 15px;
+  line-height: 1.6;
+}
+main.panel a:not(.btn) { color: #1f7fd0; }
+main.panel > :first-child { margin-top: 0; }
+
+/* Headings get the colored round bullets, cycling blue, red, yellow, purple */
+main.panel h2 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 26px 0 6px;
+  font: 21px/1.2 var(--display);
+  letter-spacing: .01em;
+  color: #1f7fd0;
+}
+main.panel h2::before {
+  content: var(--bullet, "★");
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: #fff;
+  background: var(--blue);
+}
+main.panel h2:nth-of-type(4n+2) { color: #d23a10; }
+main.panel h2:nth-of-type(4n+2)::before { background: var(--red); }
+main.panel h2:nth-of-type(4n+3) { color: #8a6a00; }
+main.panel h2:nth-of-type(4n+3)::before { background: var(--gold); }
+main.panel h2:nth-of-type(4n+4) { color: #5a2fa8; }
+main.panel h2:nth-of-type(4n+4)::before { background: var(--purple); }
+.faq { --bullet: "?"; }
+.faq main.panel > p, .faq main.panel > ul { margin-left: 46px; }
+
+/* Art: real image when present, emoji stand-in otherwise */
+.art { display: block; max-width: 100%; object-fit: contain; }
+.art-emoji { display: inline-flex; align-items: center; justify-content: center; line-height: 1; }
+
+.btn-big { padding: 16px 28px; font-size: 24px; border-radius: 14px; }
+.btn-yellow { background: var(--yellow); color: #5a3d00; text-shadow: none; border-color: var(--orange); }
+
+/* Register: the library card */
+form.register { display: grid; gap: 6px; max-width: 520px; margin: 20px 0; }
+form.register label { margin-top: 10px; font-weight: bold; }
+form.register input[type="text"], form.register input[type="email"] {
+  font: 16px var(--body);
+  padding: 10px 12px;
+  border: 3px solid #6dbb12;
+  border-radius: 10px;
+}
+form.register .check { display: flex; align-items: flex-start; gap: 10px; font-weight: normal; }
+form.register .check input { flex: none; width: 22px; height: 22px; margin: 0; accent-color: var(--blue); }
+form.register button { justify-self: start; margin-top: 18px; cursor: pointer; }
+.note { font-size: 14px; color: #555; }
+
+/* Contact: one big button per channel */
+.channels {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.channels .btn { display: flex; flex-direction: column; align-items: center; gap: 6px; height: 100%; text-align: center; }
+.channels .btn small { font: 13px var(--body); overflow-wrap: anywhere; }
+.channels li:nth-child(2) .btn { background: var(--purple); }
+.channels li:nth-child(3) .btn { background: #4a9a0a; }
+.channels li:nth-child(4) .btn { background: var(--orange); }
+.channels li:nth-child(5) .btn { background: var(--red); } /* game day only: the hotline makes six */
+
+/* History: each year as a colored banner */
+main.panel h3 {
+  margin: 32px 0 10px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  font: 22px/1.25 var(--display);
+  color: #fff;
+  text-shadow: var(--outline);
+  background: var(--blue);
+  scroll-margin-top: 12px;
+}
+main.panel h3:nth-of-type(4n+2) { background: var(--red); }
+main.panel h3:nth-of-type(4n+3) { background: var(--gold); }
+main.panel h3:nth-of-type(4n+4) { background: var(--purple); }
+
+/* Clues: the archive list and each clue's show */
+.clue-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.clue-list li {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  align-items: center;
+  column-gap: 14px;
+  padding: 8px 14px;
+  border: 3px solid var(--sky-b);
+  border-radius: 14px;
+}
+.clue-list .art, .clue-list .art-emoji { grid-row: span 2; width: 52px; height: 52px; font-size: 32px; }
+.clue-list a { font: 20px var(--display); }
+.clue-list small { color: #555; }
+.clue-show { display: flex; align-items: center; gap: 14px; margin-bottom: 16px; font: 22px var(--display); color: var(--ink); }
+.clue-show p { margin: 0; }
+.clue-show .art, .clue-show .art-emoji { width: 72px; height: 72px; font-size: 48px; }
+.clue-back { margin-top: 28px; }
+
+/* Countdown: the number sits in the homepage's sun */
+.countdown { text-align: center; }
+.countdown p { margin-bottom: 0; }
+.countdown-sun {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 260px;
+  height: 260px;
+  margin: 8px auto 16px;
+  border: 10px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px var(--rim);
+  background: radial-gradient(circle at 50% 30%, #fffb8a, var(--yellow) 60%);
+  font-family: var(--display);
+  color: #e86a00;
+}
+.countdown-number { font-size: 52px; line-height: 1; }
+.countdown-label { margin-top: 6px; font-size: 20px; }
+.countdown-date { font: 22px var(--display); color: var(--ink); }
+
+@media (max-width: 639px) {
+  .sky-header { height: 124px; padding-top: 42px; }
+  .sky-title {
+    font-size: 30px;
+    text-shadow: 2px 2px 0 var(--hill-bottom), -2px 2px 0 var(--hill-bottom), 2px -2px 0 var(--hill-bottom),
+      -2px -2px 0 var(--hill-bottom), 0 5px 0 var(--hill-bottom);
+  }
+  nav.yellow-nav { gap: 8px; padding: 10px 12px; }
+  nav.yellow-nav a { padding: 10px 12px; font-size: 15px; }
+  main.panel { margin: 16px 0; padding: 18px 16px; border-width: 6px; }
+  .faq main.panel > p, .faq main.panel > ul { margin-left: 0; }
+}

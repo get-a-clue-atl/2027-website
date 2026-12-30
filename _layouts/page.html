@@ -1,0 +1,17 @@
+---
+layout: default
+---
+{%- assign p = site.data.phases[site.phase] -%}
+<div class="sky-header">
+<h1 class="sky-title">{{ page.title }}</h1>
+</div>
+<nav class="yellow-nav" aria-label="Main">
+<a href="/">HOME</a>
+<a href="{{ p.primary_url }}"{% if page.url == p.primary_url %} aria-current="page"{% endif %}>{{ p.primary_label }}</a>
+<a href="/faq/"{% if page.url == "/faq/" %} aria-current="page"{% endif %}>FAQ</a>
+<a href="/history/"{% if page.url == "/history/" %} aria-current="page"{% endif %}>HISTORY</a>
+<a href="/contact/"{% if page.url == "/contact/" %} aria-current="page"{% endif %}>CONTACT</a>
+</nav>
+<main class="panel">
+{{ content }}
+</main>
