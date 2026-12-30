@@ -21,6 +21,13 @@
 <body{% if page.body_class %} class="{{ page.body_class }}"{% endif %}>
 <header class="top">
 <a class="logo" href="/" aria-label="Get A Clue home">{% include art.html slug="logo" emoji="" alt="" %}</a>
+{% assign logo2 = site.static_files | where: "path", "assets/art/logo-2.png" | first %}{% if logo2 %}<script>
+	{// Swap between logo and logo-2 on every page view
+		const second = localStorage.getItem("logo") === "1";
+		localStorage.setItem("logo", second ? "2" : "1");
+		if (second) document.querySelector(".logo img").src = "{{ logo2.path }}";
+	}
+</script>{% endif % }	
 {%- capture hunt_date -%}{% include hunt-date.html %}{%- endcapture -%}
 <nav class="toplinks" aria-label="Quick links"><a href="/countdown/">{% if hunt_date contains "coming soon" %}COUNTDOWN{% else %}Get A Clue is {{ site.hunt.date | date_to_long_string: "ordinal", "US" | split: "," | first }}{% endif %}</a><span aria-hidden="true"> · </span><a href="/contact/">CONTACT</a><span aria-hidden="true"> · </span><a href="/faq/">HELP</a></nav>
 </header>
